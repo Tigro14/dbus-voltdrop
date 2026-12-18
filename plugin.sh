@@ -14,7 +14,7 @@ PKG=/data/dbus-voltdrop
 SRC=$PKG/plugin/VDrop.json
 APP=/data/apps/available/VDrop
 LINK=/data/apps/enabled/VDrop
-GUI_FOR_VENUS="v3.85=v1.3.22 v3.86=v1.3.29"     # Venus OS -> gui-v2 ; le plugin est compilé pour v1.3.22..v1.3.99
+GUI_FOR_VENUS="v3.90=v1.4.0"     # Venus OS -> gui-v2 ; le plugin est compilé pour v1.4.0..v1.4.99 (API Victron.GuiPlugins, apparue en v1.4.0 / Venus v3.90)
 
 log() { echo "[plugin] $*"; }
 venus_version() { head -n 1 /opt/victronenergy/version 2>/dev/null; }
@@ -26,7 +26,7 @@ version_ok() {
         [ "${pair%%=*}" = "$v" ] && return 0
     done
     log "Venus OS $v non validé (table : $GUI_FOR_VENUS) : plugin non installé."
-    log "Si 'Victron gui version' (console F12 du navigateur) est en v1.3.x : bash $0 apply force"
+    log "Si 'Victron gui version' (console F12 du navigateur) est en v1.4.x : bash $0 apply force"
     return 1
 }
 

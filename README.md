@@ -60,8 +60,9 @@ svc -t /service/dbus-voltdrop
 - Uninstall: `bash /data/dbus-voltdrop/uninstall.sh` (the folder is kept).
 - Log: `tail -F /var/log/dbus-voltdrop/current | tai64nlocal`
 
-The page is compiled for gui-v2 **v1.3.22 to v1.3.99**. `plugin.sh` installs it only on the
-Venus OS versions listed in `GUI_FOR_VENUS` (v3.85 → gui-v2 v1.3.22, v3.86 → v1.3.29). On
+The page is compiled for gui-v2 **v1.4.0 to v1.4.99** (the `Victron.GuiPlugins` plugin API,
+introduced in gui-v2 v1.4.0 / Venus OS v3.90; gui-v2 1.3.x cannot load it). `plugin.sh` installs
+it only on the Venus OS versions listed in `GUI_FOR_VENUS` (v3.90 → gui-v2 v1.4.0). On
 another version, check the gui-v2 version (browser console, F12) and run
 `bash /data/dbus-voltdrop/plugin.sh apply force`.
 
@@ -108,8 +109,8 @@ The page labels and the log messages are in French.
 | `config.sample.ini` | configuration template (copied to `config.ini` on first install) |
 | `settings.json` | saved state (every 10 min and on stop) |
 | `plugin/VDrop/VDropPage.qml` | page **source** |
-| `plugin/VDrop.json` | compiled plugin (gui-v2 v1.3.22 → v1.3.99) |
-| `tools/build-plugin.sh` | rebuilds `VDrop.json` (needs `gui-v2-plugin-compiler.py` from gui-v2 v1.3.22) |
+| `plugin/VDrop.json` | compiled plugin (gui-v2 v1.4.0 → v1.4.99) |
+| `tools/build-plugin.sh` | rebuilds `VDrop.json` (needs `gui-v2-plugin-compiler.py` from gui-v2 v1.4.x) |
 | `install.sh` / `uninstall.sh` / `plugin.sh` | install, removal, `apply [force]` / `remove` / `status` |
 | `test/sim.py` | offline simulation (5 days, injected faults) |
 | `test/fakegx.py` | fake GX on D-Bus to test the service (needs velib_python) |
@@ -128,6 +129,9 @@ Fake GX (`test/fakegx.py`, real D-Bus, real service): convergence, reference, a 
 detected and attributed (fast ΔR 3.99 mΩ), acknowledgement, persistence across restart.
 
 Running on a real GX (gui-v2 1.3.x) with a MultiPlus, MPPTs and a JK-BMS.
+
+The gui-v2 v1.4 port (page rewritten with the `Victron.GuiPlugins` API, compiled with the
+v1.4.6 plugin compiler) is not yet run on a real GX.
 
 ## Limits
 
